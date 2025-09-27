@@ -1,0 +1,661 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --brand-color-primary: #1a237e;
+    --brand-color-secondary: #ff5722;
+    --text-color: #263238;
+    --light-text-color: #546e7a;
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    --border-color: #e0e0e0;
+    
+    --bg-body: #e3f2fd;
+    --bg-section-1: #fdf5e6;
+    --bg-section-2: #e0f2f7;
+    --bg-card-1: #fff8e1;
+    --bg-card-2: #e0f7fa;
+    --bg-card-3: #f3e5f5;
+    --modal-bg: rgba(0, 0, 0, 0.6);
+    --modal-content-bg: #fff;
+    --input-border: #ccc;
+}
+
+body.dark-mode {
+    --brand-color-primary: #64b5f6;
+    --brand-color-secondary: #ff7043;
+    --text-color: #e0e0e0;
+    --light-text-color: #90a4ae;
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    --border-color: #455a64;
+
+    --bg-body: #1c1c2e;
+    --bg-section-1: #2a2a3e;
+    --bg-section-2: #2e3b4e;
+    --bg-card-1: #3a3a4e;
+    --bg-card-2: #3a4a5a;
+    --bg-card-3: #4a3a4a;
+    --modal-bg: rgba(0, 0, 0, 0.8);
+    --modal-content-bg: #2a2a3e;
+    --input-border: #455a64;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-color);
+    line-height: 1.6;
+    transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h1, h2, h3 {
+    margin-bottom: 20px;
+    font-weight: 700;
+    color: var(--text-color);
+    transition: color 0.5s;
+}
+
+h1 {
+    font-size: 3.5rem;
+    background: linear-gradient(45deg, var(--brand-color-primary), var(--brand-color-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.sub-headline {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--brand-color-primary);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+
+h2 {
+    font-size: 2.5rem;
+    color: var(--brand-color-primary);
+    text-align: center;
+}
+
+.hero {
+    background-color: var(--bg-body);
+    padding: 120px 0 80px;
+    text-align: center;
+    position: relative;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 80px;
+}
+
+.logo {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--brand-color-primary);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: var(--light-text-color);
+    font-weight: 600;
+    padding: 5px 0;
+    position: relative;
+    transition: color 0.3s ease;
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    color: var(--brand-color-primary);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--brand-color-secondary);
+    transition: width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.theme-toggle-btn {
+    background: none;
+    border: 2px solid var(--brand-color-primary);
+    color: var(--brand-color-primary);
+    padding: 10px 12px;
+    cursor: pointer;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    transition: background-color 0.3s, color 0.3s, transform 0.3s, border-color 0.3s;
+}
+
+.theme-toggle-btn:hover {
+    background-color: var(--brand-color-primary);
+    color: #fff;
+    transform: rotate(360deg);
+}
+
+.hero-content p {
+    font-size: 1.25rem;
+    max-width: 600px;
+    margin: 0 auto 50px;
+    color: var(--light-text-color);
+}
+
+.hero-services {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 40px;
+    margin-bottom: 50px;
+    flex-wrap: wrap;
+}
+
+.service-item {
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    color: var(--text-color);
+}
+.service-item i {
+    font-size: 1.8rem;
+    margin-right: 10px;
+    color: var(--brand-color-secondary);
+}
+
+.cta-button {
+    background: linear-gradient(90deg, var(--brand-color-primary) 0%, var(--brand-color-secondary) 100%);
+    color: #fff;
+    padding: 15px 40px;
+    border-radius: 50px;
+    font-weight: bold;
+    display: inline-block;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    border: none;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.cta-button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.hero-cta-button {
+    cursor: pointer;
+}
+
+
+section {
+    padding: 100px 0;
+    text-align: center;
+    transition: background-color 0.5s ease-in-out;
+}
+
+.features-section {
+    background-color: var(--bg-section-1);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.feature-card {
+    background-color: var(--bg-card-1);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.4s ease, box-shadow 0.4s ease, background-color 0.5s;
+}
+
+.feature-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.feature-card .icon {
+    font-size: 3.5rem;
+    background: linear-gradient(45deg, var(--brand-color-primary), var(--brand-color-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 25px;
+}
+.feature-card p {
+    color: var(--light-text-color);
+}
+
+.testimonials-section {
+    background-color: var(--bg-section-2);
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.testimonial-card {
+    background-color: var(--bg-card-2);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    text-align: left;
+    border: 2px solid var(--brand-color-primary);
+    transition: background-color 0.5s, border-color 0.5s;
+}
+
+.testimonial-card p {
+    font-style: italic;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    color: var(--light-text-color);
+}
+
+.testimonial-card cite {
+    font-weight: bold;
+    color: var(--brand-color-secondary);
+    transition: color 0.5s;
+}
+
+.pricing-section {
+    background-color: var(--bg-body);
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.pricing-card {
+    background-color: var(--bg-card-3);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.4s ease, box-shadow 0.4s ease, background-color 0.5s;
+}
+
+.pricing-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.pricing-card.highlighted {
+    border: 3px solid var(--brand-color-secondary);
+    background: linear-gradient(145deg, var(--bg-card-3), var(--bg-section-1));
+    transform: scale(1.05);
+}
+
+.pricing-card h3 {
+    font-size: 1.8rem;
+    color: var(--brand-color-primary);
+}
+
+.pricing-card .price {
+    font-size: 4rem;
+    font-weight: bold;
+    margin: 15px 0;
+    background: linear-gradient(45deg, var(--brand-color-primary), var(--brand-color-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: background-color 0.5s;
+}
+
+.pricing-card .price span {
+    font-size: 1.2rem;
+    font-weight: normal;
+}
+
+.pricing-card ul {
+    list-style: none;
+    margin: 30px 0;
+    text-align: left;
+    color: var(--light-text-color);
+}
+
+.pricing-card li {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: border-bottom 0.5s;
+}
+
+.pricing-card li::before {
+    content: '✓';
+    color: var(--brand-color-secondary);
+    font-size: 1.2rem;
+}
+
+.pricing-card .contact-info {
+    font-size: 1.1rem; 
+    margin: 15px 0 30px; 
+    line-height: 1.2; 
+    background: linear-gradient(45deg, var(--brand-color-secondary), var(--brand-color-primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: color 0.5s;
+    font-weight: 700;
+}
+.pricing-card .contact-info p {
+     margin-bottom: 5px; 
+}
+.pricing-card .contact-info i {
+    font-size: 1.1rem; 
+}
+.pricing-card .contact-info span {
+    font-weight: 800;
+}
+.pricing-card ul a {
+    color: var(--brand-color-primary);
+    text-decoration: none;
+    transition: color 0.5s;
+}
+.pricing-card ul a:hover {
+    text-decoration: underline;
+}
+
+.pricing-button {
+    background: linear-gradient(90deg, var(--brand-color-primary) 0%, var(--brand-color-secondary) 100%);
+    color: #fff;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-weight: bold;
+    display: inline-block;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+    text-decoration: none;
+}
+
+.pricing-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.cta-section {
+    background-color: var(--bg-section-2);
+}
+
+.cta-section h2 {
+    color: var(--text-color);
+}
+.cta-section p {
+    color: var(--light-text-color);
+}
+
+.footer {
+    background-color: var(--bg-body);
+    text-align: center;
+    padding: 30px 0;
+    border-top: 1px solid var(--border-color);
+    transition: background-color 0.5s, border-color 0.5s;
+}
+.footer p {
+    color: var(--light-text-color);
+    font-size: 0.9rem;
+}
+
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 1000; 
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: var(--modal-bg);
+    animation: fadeIn 0.3s;
+}
+
+.modal-content {
+    background-color: var(--modal-content-bg);
+    margin: 10% auto;
+    padding: 40px;
+    border-radius: 15px;
+    width: 90%; 
+    max-width: 550px; 
+    box-shadow: var(--card-shadow);
+    position: relative;
+    color: var(--text-color);
+    transition: background-color 0.5s, color 0.5s;
+    animation: slideIn 0.4s ease-out;
+}
+
+.plan-content-wrapper {
+    text-align: center;
+}
+.plan-content-wrapper h2 {
+    margin-bottom: 10px;
+    color: var(--brand-color-secondary);
+}
+#suggestionIcon {
+    font-size: 3rem; 
+    margin-bottom: 20px;
+    background: linear-gradient(45deg, var(--brand-color-primary), var(--brand-color-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.suggestion-text {
+    font-size: 1.1rem;
+    color: var(--light-text-color);
+    margin-bottom: 30px;
+    line-height: 1.7;
+    text-align: center;
+    padding: 0 10px;
+}
+.suggestion-text strong {
+    color: var(--brand-color-primary);
+}
+
+
+#paymentSelectionContent {
+    display: none;
+    text-align: center;
+}
+#paymentSelectionContent h3 {
+    color: var(--brand-color-primary);
+    margin-bottom: 25px;
+    font-size: 1.5rem;
+}
+.payment-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+.payment-option {
+    border: 2px solid var(--border-color);
+    padding: 15px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-weight: 600;
+}
+.payment-option:hover {
+    border-color: var(--brand-color-secondary);
+    background-color: var(--bg-section-1);
+}
+.payment-option.selected {
+    border-color: var(--brand-color-primary);
+    background-color: var(--bg-section-2);
+    box-shadow: 0 0 15px rgba(26, 35, 126, 0.1);
+}
+.payment-option i {
+    font-size: 1.5rem;
+    color: var(--brand-color-primary);
+}
+.checkout-summary {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 20px;
+}
+.checkout-summary span {
+    color: var(--brand-color-secondary);
+}
+.checkout-btn {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.close-btn {
+    color: var(--light-text-color);
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: var(--brand-color-secondary);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    transition: border-color 0.3s, background-color 0.5s;
+    background-color: var(--bg-card-3);
+    color: var(--text-color);
+}
+
+.form-group input:focus {
+    border-color: var(--brand-color-secondary);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(255, 87, 34, 0.2);
+}
+
+.modal-submit-btn {
+    width: 100%;
+    margin-top: 20px;
+    font-size: 1.1rem;
+}
+
+.message {
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.success {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+body.dark-mode .success {
+    background-color: #384e3d;
+    color: #a5d6a7;
+}
+
+.error {
+    background-color: #ffebee;
+    color: #c62828;
+}
+body.dark-mode .error {
+    background-color: #5d3d41;
+    color: #ef9a9a;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+@keyframes slideIn {
+    from {transform: translateY(-50px);}
+    to {transform: translateY(0);}
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 80px 0;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    h2 {
+        font-size: 2rem;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 20px;
+        margin-bottom: 50px;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+    
+    .theme-toggle-btn {
+        margin-top: 10px;
+    }
+    
+    .pricing-card.highlighted {
+        transform: scale(1.02);
+    }
+
+    .modal-content {
+        margin: 20% auto;
+    }
+    
+    .hero-services {
+        gap: 20px;
+    }
+}
